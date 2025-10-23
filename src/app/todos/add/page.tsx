@@ -14,10 +14,11 @@ const AddTodo = () => {
             const res = await fetch("http://localhost:3000/api/todos", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...formData, author: "W" })
+                body: JSON.stringify(formData)
             })
+            const data = await res.json()
 
-            console.log(res)
+            console.log(data)
         } catch (error) {
             console.error(error)
         }

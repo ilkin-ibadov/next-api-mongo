@@ -15,9 +15,11 @@ export async function GET(req: any) {
                     { title: { $regex: searchterm, $options: "i" } },
                     { description: { $regex: searchterm, $options: "i" } },
                 ]
-            }).populate("author", "-password -refreshToken -role")
+            })
+            // .populate("author", "-password -refreshToken -role")
         } else {
-            todos = await Todo.find().populate("author", "-password -refreshToken -role")
+            todos = await Todo.find()
+            // .populate("author", "-password -refreshToken -role")
         }
 
         return NextResponse.json({ todos })
@@ -32,6 +34,7 @@ export async function POST(req: any) {
         const body = await req.json()
         console.log("Post request: ", body)
         const todo = await Todo.create(body)
+        await todo.save()
         return NextResponse.json({ todo })
     } catch (error: any) {
         return NextResponse.json({ message: error.message })

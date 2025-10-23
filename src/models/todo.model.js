@@ -19,11 +19,11 @@ const todoSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
-    author: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: [true, "Author is required"],
-    }
+    // author: {
+    //     type: mongoose.Schema.Types.ObjectId,
+    //     ref: "User",
+    //     required: [true, "Author is required"],
+    // }
 }, { timestamps: true })
 
 
